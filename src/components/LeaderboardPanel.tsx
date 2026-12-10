@@ -63,7 +63,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                 style={{ color: 'var(--accent)' }}
               >
                 <UserPlus className="w-3.5 h-3.5 shrink-0" />
-                <span>Link Username</span>
+                <span>Log In / Sign Up</span>
               </button>
             )}
             {useRemote && (
