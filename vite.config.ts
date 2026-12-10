@@ -27,7 +27,7 @@ export default defineConfig(() => {
           name: 'Queens — Logic Puzzle',
           short_name: 'Queens',
           description:
-            'Offline-first, ad-free Queens logic puzzle PWA with curated difficulty packs, endless generator, and optional cloud leaderboards.',
+            'Offline-first, ad-free Queens logic puzzle PWA with endless Easy, Medium, and Hard boards.',
           theme_color: '#4F46E5',
           background_color: '#F7F8FA',
           display: 'standalone',

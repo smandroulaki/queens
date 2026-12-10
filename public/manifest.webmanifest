@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Queens — Logic Puzzle",
   "short_name": "Queens",
-  "description": "Offline-first, ad-free Queens logic puzzle PWA with curated difficulty packs, endless generator, and optional cloud leaderboards.",
+  "description": "Offline-first, ad-free Queens logic puzzle PWA with endless Easy, Medium, and Hard boards.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

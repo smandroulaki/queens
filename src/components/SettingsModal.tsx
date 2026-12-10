@@ -1,6 +1,6 @@
 import React from 'react';
-import { HelpCircle, LogOut, Monitor, Moon, RefreshCw, Sun, UserPlus, Volume2, VolumeX, X } from 'lucide-react';
-import type { PlayerAccount, ThemePreference, UserPreferences } from '../engine/types';
+import { HelpCircle, Monitor, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
+import type { ThemePreference, UserPreferences } from '../engine/types';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsModalProps {
@@ -8,15 +8,7 @@ interface SettingsModalProps {
   onClose: () => void;
   preferences: UserPreferences;
   onUpdatePreferences: (patch: Partial<UserPreferences>) => void;
-  account: PlayerAccount | null;
-  supabaseReady: boolean;
-  isOnline: boolean;
-  pendingSyncCount: number;
-  isSyncing: boolean;
-  onOpenAuth: () => void;
   onOpenWelcome: () => void;
-  onUnlinkAccount: () => void;
-  onSyncNow: () => void;
 }
 
 const THEME_OPTIONS: Array<{ value: ThemePreference; label: string; icon: React.ReactNode }> = [
@@ -30,15 +22,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
   preferences,
   onUpdatePreferences,
-  account,
-  supabaseReady,
-  isOnline,
-  pendingSyncCount,
-  isSyncing,
-  onOpenAuth,
   onOpenWelcome,
-  onUnlinkAccount,
-  onSyncNow,
 }) => {
   if (!open) return null;
 
@@ -52,10 +36,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         aria-modal="true"
         aria-labelledby="settings-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border shadow-2xl overflow-hidden pb-safe"
+        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border shadow-2xl overflow-hidden"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-hairline)',
+          paddingBottom: 'env(safe-area-inset-bottom, 0px)',
         }}
       >
         <div
@@ -75,7 +60,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 space-y-6">
+        <div className="p-5 space-y-5">
           {/* Appearance */}
           <div className="space-y-2.5">
             <span className="block text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
@@ -181,96 +166,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
-          {/* Cloud Account & Offline Sync */}
-          <div className="space-y-2.5">
-            <span className="block text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              Cloud Sync &amp; Profile
-            </span>
-
-            {account ? (
-              <div
-                className="rounded-xl border p-4 space-y-3"
-                style={{
-                  backgroundColor: 'var(--bg-canvas)',
-                  borderColor: 'var(--border-hairline)',
-                }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-sm font-semibold">{account.username}</div>
-                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      {pendingSyncCount > 0
-                        ? `${pendingSyncCount} run${pendingSyncCount === 1 ? '' : 's'} queued to sync`
-                        : 'All completed runs synced'}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    {supabaseReady && isOnline && pendingSyncCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={onSyncNow}
-                        disabled={isSyncing}
-                        className="min-h-[38px] px-3 rounded-lg text-xs font-medium flex items-center gap-1.5 border"
-                        style={{
-                          borderColor: 'var(--border-strong)',
-                          backgroundColor: 'var(--bg-surface)',
-                        }}
-                      >
-                        <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-                        <span>Sync</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={onUnlinkAccount}
-                      aria-label="Sign out"
-                      className="min-h-[38px] px-3 rounded-lg text-xs font-medium flex items-center gap-1.5 border hover:bg-[var(--bg-subtle)]"
-                      style={{
-                        borderColor: 'var(--border-strong)',
-                        color: 'var(--text-secondary)',
-                      }}
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>Sign Out</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div
-                className="rounded-xl border p-4 space-y-3"
-                style={{
-                  backgroundColor: 'var(--bg-canvas)',
-                  borderColor: 'var(--border-hairline)',
-                }}
-              >
-                <div className="space-y-0.5">
-                  <div className="text-sm font-semibold">Offline Guest Mode</div>
-                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                    Progress is saved locally on this device. Link a username + 4-digit PIN anytime
-                    to sync and join leaderboards.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenAuth();
-                  }}
-                  className="w-full min-h-[42px] rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 hover:bg-[var(--bg-subtle)]"
-                  style={{
-                    borderColor: 'var(--border-strong)',
-                    backgroundColor: 'var(--bg-surface)',
-                  }}
-                >
-                  <UserPlus className="w-4 h-4" />
-                  <span>Link Username &amp; PIN</span>
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Reopen How to Play & Login Guide */}
+          {/* Reopen How to Play */}
           <button
             type="button"
             onClick={() => {
@@ -284,7 +180,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             }}
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
-            <span>How to Play &amp; Login Guide</span>
+            <span>How to Play</span>
           </button>
 
           {/* PWA Install Button (hidden automatically if already standalone) */}

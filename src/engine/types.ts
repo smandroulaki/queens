@@ -18,33 +18,6 @@ export interface Puzzle {
   logicTier?: 1 | 2 | 3;
 }
 
-export interface CompactPackPuzzle {
-  id: string;
-  n: number;
-  s: number;
-  /** Row-major flattened region IDs (length s*s) */
-  r: number[];
-  /** Solution column per row (length s) */
-  sol: number[];
-  t: 1 | 2 | 3;
-}
-
-export function unpackPuzzle(item: CompactPackPuzzle, difficulty: Difficulty): Puzzle {
-  const regions: number[][] = [];
-  for (let row = 0; row < item.s; row++) {
-    regions.push(item.r.slice(row * item.s, (row + 1) * item.s));
-  }
-  return {
-    id: item.id,
-    number: item.n,
-    size: item.s,
-    regions,
-    solution: item.sol,
-    difficulty,
-    logicTier: item.t,
-  };
-}
-
 export interface ValidationResult {
   hasConflict: boolean;
   isSolved: boolean;
@@ -70,21 +43,6 @@ export interface CompletionRecord {
   timeMs: number;
   hintsUsed: number;
   completedAt: string;
-}
-
-export interface PendingSyncItem {
-  puzzleId: string;
-  mode: GameMode;
-  timeMs: number;
-  hintsUsed: number;
-  completedAt: string;
-}
-
-export interface PlayerAccount {
-  id?: string;
-  username: string;
-  pinHash: string;
-  linkedAt: string;
 }
 
 export type ThemePreference = 'system' | 'light' | 'dark';

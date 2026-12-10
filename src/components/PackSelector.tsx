@@ -4,21 +4,15 @@ import { DIFFICULTY_META } from '../engine/difficulty';
 import type {
   CompletionRecord,
   Difficulty,
-  PlayerAccount,
   SavedBoardSession,
 } from '../engine/types';
-import { countSolvedInPack } from '../state/storage';
-import { LeaderboardPanel } from './LeaderboardPanel';
+import { countSolvedByDifficulty } from '../state/storage';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface PackSelectorProps {
   completions: Record<string, CompletionRecord>;
   sessions: Record<string, SavedBoardSession>;
-  account: PlayerAccount | null;
-  supabaseReady: boolean;
-  isOnline: boolean;
   onPlayDifficulty: (difficulty: Difficulty) => void;
-  onOpenAuth: () => void;
 }
 
 const DIFFICULTIES: Array<{
@@ -33,17 +27,13 @@ const DIFFICULTIES: Array<{
 export const PackSelector: React.FC<PackSelectorProps> = ({
   completions,
   sessions,
-  account,
-  supabaseReady,
-  isOnline,
   onPlayDifficulty,
-  onOpenAuth,
 }) => {
   const solvedCounts = useMemo(
     () => ({
-      easy: countSolvedInPack(completions, 'easy'),
-      medium: countSolvedInPack(completions, 'medium'),
-      hard: countSolvedInPack(completions, 'hard'),
+      easy: countSolvedByDifficulty(completions, 'easy'),
+      medium: countSolvedByDifficulty(completions, 'medium'),
+      hard: countSolvedByDifficulty(completions, 'hard'),
     }),
     [completions]
   );
@@ -70,8 +60,17 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   );
 
   return (
-    <main className="max-w-3xl mx-auto px-4 pt-6 sm:pt-10 pb-16 space-y-10">
-      {/* 3 Endless Difficulty Buttons: Easy, Medium, Hard */}
+    <main className="max-w-3xl mx-auto px-4 pt-8 sm:pt-14 pb-16 space-y-6">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight [text-wrap:balance]">
+          Choose a difficulty
+        </h1>
+        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+          Endless unique puzzles, saved automatically offline.
+        </p>
+      </div>
+
+      {/* 3 Solid Difficulty Buttons: Easy, Medium, Hard */}
       <section className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           {DIFFICULTIES.map(({ id, swatchVar }) => {
@@ -117,15 +116,6 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           <PWAInstallButton compact />
         </div>
       </section>
-
-      {/* Leaderboard Directly Below */}
-      <LeaderboardPanel
-        completions={completions}
-        account={account}
-        supabaseReady={supabaseReady}
-        isOnline={isOnline}
-        onOpenAuth={onOpenAuth}
-      />
     </main>
   );
 };

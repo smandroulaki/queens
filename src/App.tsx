@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, RotateCcw, Shuffle, WifiOff } from 'lucide-react';
-import { AuthModal } from './components/AuthModal';
+import { AlertCircle, CheckCircle2, RotateCcw, Shuffle } from 'lucide-react';
 import { Board } from './components/Board';
 import { ControlsBar } from './components/ControlsBar';
 import { PackSelector } from './components/PackSelector';
@@ -19,7 +18,7 @@ import type {
 } from './engine/types';
 import {
   clearBoardSession,
-  countSolvedInPack,
+  countSolvedByDifficulty,
   getLastActiveSessionKey,
   hasSeenWelcome,
   loadAllSessions,
@@ -33,7 +32,6 @@ import {
   setLastActiveSessionKey,
 } from './state/storage';
 import { useGame } from './state/useGame';
-import { useSync } from './state/useSync';
 
 interface ActivePlayViewProps {
   puzzle: Puzzle;
@@ -304,7 +302,6 @@ export default function App() {
 
   const [statsOpen, setStatsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState<boolean>(() => !hasSeenWelcome());
 
   const handleDismissWelcome = useCallback(() => {
@@ -316,12 +313,6 @@ export default function App() {
   useEffect(() => {
     warmPuzzleQueues();
   }, []);
-
-  const sync = useSync(
-    useCallback((merged: Record<string, CompletionRecord>) => {
-      setCompletions(merged);
-    }, [])
-  );
 
   // Apply Light / Dark / System theme to <html>
   useEffect(() => {
@@ -347,42 +338,27 @@ export default function App() {
     });
   }, []);
 
-  const handleWin = useCallback(
-    (record: CompletionRecord) => {
-      const nextCompletions = recordLocalCompletion(record);
-      setCompletions(nextCompletions);
-      setStreak(loadStreak());
-      setSessionsVersion((v) => v + 1);
-      sync.queueCompletionForSync({
-        puzzleId: record.puzzleId,
-        mode: record.mode,
-        timeMs: record.timeMs,
-        hintsUsed: record.hintsUsed,
-        completedAt: record.completedAt,
-      });
-    },
-    [sync]
-  );
+  const handleWin = useCallback((record: CompletionRecord) => {
+    const nextCompletions = recordLocalCompletion(record);
+    setCompletions(nextCompletions);
+    setStreak(loadStreak());
+    setSessionsVersion((v) => v + 1);
+  }, []);
 
-  // Launch Easy/Medium/Hard: resumes paused puzzle for that difficulty if one exists, else pops next endless puzzle
-  const handlePlayDifficulty = useCallback(
-    (difficulty: Difficulty) => {
-      const saved = loadBoardSession(`active:${difficulty}`);
-      if (saved && !saved.isWon && saved.board.some((c) => c !== 0)) {
-        setActivePuzzle(saved.puzzle);
-        return;
-      }
-      clearBoardSession(`active:${difficulty}`);
-      const nextNum = countSolvedInPack(loadCompletions(), difficulty) + 1;
-      setActivePuzzle(takeNextPuzzle(difficulty, nextNum));
-    },
-    []
-  );
+  const handlePlayDifficulty = useCallback((difficulty: Difficulty) => {
+    const saved = loadBoardSession(`active:${difficulty}`);
+    if (saved && !saved.isWon && saved.board.some((c) => c !== 0)) {
+      setActivePuzzle(saved.puzzle);
+      return;
+    }
+    clearBoardSession(`active:${difficulty}`);
+    const nextNum = countSolvedByDifficulty(loadCompletions(), difficulty) + 1;
+    setActivePuzzle(takeNextPuzzle(difficulty, nextNum));
+  }, []);
 
-  // Force a brand-new endless puzzle for the given difficulty (used by Next Puzzle / New button)
   const handleNextPuzzle = useCallback((difficulty: Difficulty) => {
     clearBoardSession(`active:${difficulty}`);
-    const nextNum = countSolvedInPack(loadCompletions(), difficulty) + 1;
+    const nextNum = countSolvedByDifficulty(loadCompletions(), difficulty) + 1;
     setActivePuzzle(takeNextPuzzle(difficulty, nextNum));
     setSessionsVersion((v) => v + 1);
   }, []);
@@ -428,29 +404,9 @@ export default function App() {
           <PackSelector
             completions={completions}
             sessions={allSessions}
-            account={sync.account}
-            supabaseReady={sync.supabaseReady}
-            isOnline={sync.isOnline}
             onPlayDifficulty={handlePlayDifficulty}
-            onOpenAuth={() => setAuthOpen(true)}
           />
         </>
-      )}
-
-      {/* Non-intrusive offline indicator */}
-      {!sync.isOnline && (
-        <div
-          role="status"
-          className="fixed bottom-4 left-4 z-40 px-3 py-1.5 rounded-xl border text-xs font-medium flex items-center gap-1.5 shadow-md"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-secondary)',
-          }}
-        >
-          <WifiOff className="w-3.5 h-3.5 shrink-0" />
-          <span>Offline · Saving locally</span>
-        </div>
       )}
 
       <StatsModal
@@ -458,10 +414,6 @@ export default function App() {
         onClose={() => setStatsOpen(false)}
         completions={completions}
         streak={streak}
-        account={sync.account}
-        supabaseReady={sync.supabaseReady}
-        isOnline={sync.isOnline}
-        onOpenAuth={() => setAuthOpen(true)}
       />
 
       <SettingsModal
@@ -469,35 +421,10 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         preferences={preferences}
         onUpdatePreferences={updatePreferences}
-        account={sync.account}
-        supabaseReady={sync.supabaseReady}
-        isOnline={sync.isOnline}
-        pendingSyncCount={sync.pendingCount}
-        isSyncing={sync.isSyncing}
-        onOpenAuth={() => setAuthOpen(true)}
         onOpenWelcome={() => setWelcomeOpen(true)}
-        onUnlinkAccount={sync.unlinkAccount}
-        onSyncNow={() => void sync.flushQueue()}
       />
 
-      <AuthModal
-        open={authOpen}
-        onClose={() => setAuthOpen(false)}
-        supabaseReady={sync.supabaseReady}
-        isOnline={sync.isOnline}
-        onRegister={async (u, p) => {
-          await sync.registerAccount(u, p);
-        }}
-        onLogin={async (u, p) => {
-          await sync.loginAccount(u, p);
-        }}
-      />
-
-      <WelcomeModal
-        open={welcomeOpen}
-        onDismiss={handleDismissWelcome}
-        onOpenAuth={() => setAuthOpen(true)}
-      />
+      <WelcomeModal open={welcomeOpen} onDismiss={handleDismissWelcome} />
     </div>
   );
 }

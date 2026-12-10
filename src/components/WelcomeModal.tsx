@@ -1,17 +1,12 @@
 import React from 'react';
-import { UserPlus, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface WelcomeModalProps {
   open: boolean;
   onDismiss: () => void;
-  onOpenAuth: () => void;
 }
 
-export const WelcomeModal: React.FC<WelcomeModalProps> = ({
-  open,
-  onDismiss,
-  onOpenAuth,
-}) => {
+export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) => {
   if (!open) return null;
 
   return (
@@ -64,7 +59,6 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
           className="px-6 py-5 overflow-y-auto space-y-5"
           style={{ paddingBottom: 'calc(1.75rem + env(safe-area-inset-bottom, 0px))' }}
         >
-          {/* How to Play */}
           <div className="space-y-2.5">
             <h3 className="text-sm font-semibold">How to Play</h3>
             <ul
@@ -101,50 +95,28 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
                 <strong style={{ color: 'var(--text-primary)' }}>Drag</strong> across squares to
                 quickly paint or erase X marks.
               </div>
+              <div>
+                <strong style={{ color: 'var(--text-primary)' }}>Hint</strong> highlights a wrong
+                placement without spoiling the answer.
+              </div>
             </div>
           </div>
 
-          {/* How to Log In */}
-          <div className="space-y-2">
-            <h3 className="text-sm font-semibold">How to Log In &amp; Sync</h3>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              You can start playing offline right away as a Guest—your progress saves automatically
-              on this device. To appear on the Leaderboard or sync solves across devices, tap{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>Link Username</strong> on the home
-              screen or in Settings to claim a username and 4-digit PIN (or restore an existing one).
-            </p>
-          </div>
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            Works 100% offline—your active board and stats are saved automatically on this device.
+          </p>
 
-          {/* Actions */}
-          <div className="pt-1 space-y-2.5">
-            <button
-              type="button"
-              onClick={onDismiss}
-              className="w-full min-h-[48px] rounded-xl font-semibold text-sm transition-transform active:scale-[0.98]"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-contrast)',
-              }}
-            >
-              Start Playing
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                onDismiss();
-                onOpenAuth();
-              }}
-              className="w-full min-h-[44px] rounded-xl border text-sm font-medium flex items-center justify-center gap-2 hover:bg-[var(--bg-subtle)]"
-              style={{
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <UserPlus className="w-4 h-4 shrink-0" />
-              <span>Link Username &amp; PIN</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onDismiss}
+            className="w-full min-h-[48px] rounded-xl font-semibold text-sm transition-transform active:scale-[0.98]"
+            style={{
+              backgroundColor: 'var(--accent)',
+              color: 'var(--accent-contrast)',
+            }}
+          >
+            Start Playing
+          </button>
         </div>
       </div>
     </div>

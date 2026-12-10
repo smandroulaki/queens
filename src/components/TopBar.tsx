@@ -108,7 +108,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onOpenStats}
-            aria-label="Statistics and leaderboards"
+            aria-label="Statistics"
             className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-colors hover:bg-[var(--bg-subtle)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             style={{ color: 'var(--text-primary)' }}
           >

@@ -2,8 +2,6 @@ import type {
   CompletionRecord,
   Difficulty,
   GameMode,
-  PendingSyncItem,
-  PlayerAccount,
   SavedBoardSession,
   UserPreferences,
 } from '../engine/types';
@@ -12,12 +10,9 @@ const KEYS = {
   SESSIONS: 'queens_sessions_v1',
   ACTIVE_KEY: 'queens_active_key_v1',
   COMPLETIONS: 'queens_completions_v1',
-  SYNC_QUEUE: 'queens_sync_queue_v1',
   STREAK: 'queens_streak_v1',
-  ACCOUNT: 'queens_account_v1',
   PREFS: 'queens_prefs_v1',
   THEME: 'queens_theme',
-  ENDLESS_SIZE: 'queens_endless_size_v1',
   WELCOMED: 'queens_welcomed_v1',
 } as const;
 
@@ -78,7 +73,6 @@ function writeLocal<T>(key: string, value: T): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Handle storage quota gracefully by trimming old board sessions
     if (key === KEYS.SESSIONS) {
       try {
         localStorage.removeItem(KEYS.SESSIONS);
@@ -106,22 +100,9 @@ export function loadBoardSession(key: string): SavedBoardSession | null {
 
 export function saveBoardSession(key: string, session: SavedBoardSession): void {
   const all = loadAllSessions();
-  // Cap history stack length to 250 steps for storage efficiency while keeping full practical undo
   const trimmedHistory =
     session.history.length > 250 ? session.history.slice(-250) : session.history;
   all[key] = { ...session, history: trimmedHistory, updatedAt: Date.now() };
-
-  // Keep at most 40 recent sessions so localStorage never fills up
-  const keys = Object.keys(all);
-  if (keys.length > 40) {
-    keys.sort((a, b) => (all[a].updatedAt || 0) - (all[b].updatedAt || 0));
-    for (let i = 0; i < keys.length - 40; i++) {
-      if (keys[i] !== key && keys[i] !== 'endless:current') {
-        delete all[keys[i]];
-      }
-    }
-  }
-
   writeLocal(KEYS.SESSIONS, all);
   writeLocal(KEYS.ACTIVE_KEY, key);
 }
@@ -144,9 +125,6 @@ export function loadCompletions(): Record<string, CompletionRecord> {
   return readLocal<Record<string, CompletionRecord>>(KEYS.COMPLETIONS, {});
 }
 
-/**
- * Stores completion keeping the best unassisted time (hintsUsed === 0 beats assisted).
- */
 export function recordLocalCompletion(rec: CompletionRecord): Record<string, CompletionRecord> {
   const all = loadCompletions();
   const prev = all[rec.puzzleId];
@@ -161,26 +139,6 @@ export function recordLocalCompletion(rec: CompletionRecord): Record<string, Com
   }
   writeLocal(KEYS.COMPLETIONS, all);
   updateStreakOnSolve();
-  return all;
-}
-
-export function mergeCloudCompletions(
-  records: CompletionRecord[]
-): Record<string, CompletionRecord> {
-  const all = loadCompletions();
-  for (const rec of records) {
-    const prev = all[rec.puzzleId];
-    if (!prev) {
-      all[rec.puzzleId] = rec;
-    } else if (prev.hintsUsed > 0 && rec.hintsUsed === 0) {
-      all[rec.puzzleId] = rec;
-    } else if (prev.hintsUsed === 0 && rec.hintsUsed > 0) {
-      continue;
-    } else if (rec.timeMs < prev.timeMs) {
-      all[rec.puzzleId] = rec;
-    }
-  }
-  writeLocal(KEYS.COMPLETIONS, all);
   return all;
 }
 
@@ -234,40 +192,6 @@ export function updateStreakOnSolve(): StreakData {
   return next;
 }
 
-export function loadSyncQueue(): PendingSyncItem[] {
-  return readLocal<PendingSyncItem[]>(KEYS.SYNC_QUEUE, []);
-}
-
-export function saveSyncQueue(queue: PendingSyncItem[]): void {
-  writeLocal(KEYS.SYNC_QUEUE, queue);
-}
-
-export function enqueueSyncItem(item: PendingSyncItem): PendingSyncItem[] {
-  const queue = loadSyncQueue();
-  const idx = queue.findIndex((q) => q.puzzleId === item.puzzleId);
-  if (idx >= 0) {
-    const prev = queue[idx];
-    if (
-      (prev.hintsUsed > 0 && item.hintsUsed === 0) ||
-      (prev.hintsUsed === item.hintsUsed && item.timeMs < prev.timeMs)
-    ) {
-      queue[idx] = item;
-    }
-  } else {
-    queue.push(item);
-  }
-  saveSyncQueue(queue);
-  return queue;
-}
-
-export function loadAccount(): PlayerAccount | null {
-  return readLocal<PlayerAccount | null>(KEYS.ACCOUNT, null);
-}
-
-export function saveAccount(account: PlayerAccount | null): void {
-  writeLocal(KEYS.ACCOUNT, account);
-}
-
 export function loadPreferences(): UserPreferences {
   return readLocal<UserPreferences>(KEYS.PREFS, {
     theme: 'system',
@@ -283,15 +207,6 @@ export function savePreferences(prefs: UserPreferences): void {
   } catch {
     // ignore
   }
-}
-
-export function loadEndlessSize(): number {
-  const n = readLocal<number>(KEYS.ENDLESS_SIZE, 8);
-  return Math.max(6, Math.min(10, n));
-}
-
-export function saveEndlessSize(size: number): void {
-  writeLocal(KEYS.ENDLESS_SIZE, Math.max(6, Math.min(10, size)));
 }
 
 export function hasSeenWelcome(): boolean {
@@ -363,7 +278,7 @@ export function computeStats(
   };
 }
 
-export function countSolvedInPack(
+export function countSolvedByDifficulty(
   completions: Record<string, CompletionRecord>,
   difficulty: Difficulty
 ): number {
