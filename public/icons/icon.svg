@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#181C24"/>
+  <!-- 2x2 pastel logic mosaic quadrants -->
+  <rect x="44" y="44" width="204" height="204" rx="28" fill="#D8CCFA"/>
+  <rect x="264" y="44" width="204" height="204" rx="28" fill="#FAD4B4"/>
+  <rect x="44" y="264" width="204" height="204" rx="28" fill="#BBE0FA"/>
+  <rect x="264" y="264" width="204" height="204" rx="28" fill="#BEE8C6"/>
+  <!-- Center crisp badge behind crown -->
+  <rect x="112" y="112" width="288" height="288" rx="56" fill="#181C24"/>
+  <!-- Sharp geometric Queen Crown -->
+  <path d="M162 328H350L370 206L302 254L256 172L210 254L142 206L162 328Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="162" y="344" width="188" height="20" rx="10" fill="#FFFFFF"/>
+  <circle cx="142" cy="192" r="14" fill="#FAD4B4"/>
+  <circle cx="256" cy="156" r="16" fill="#D8CCFA"/>
+  <circle cx="370" cy="192" r="14" fill="#BEE8C6"/>
+</svg>

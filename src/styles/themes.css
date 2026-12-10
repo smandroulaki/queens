@@ -1,0 +1,89 @@
+/* Light & Dark theme design tokens and pastel region color palettes */
+
+:root {
+  --bg-canvas: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef0f5;
+  --bg-hover: #e5e8f0;
+  --text-primary: #141820;
+  --text-secondary: #545d6d;
+  --text-muted: #768092;
+  --border-hairline: rgba(20, 24, 32, 0.09);
+  --border-strong: rgba(20, 24, 32, 0.18);
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-contrast: #ffffff;
+
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.12);
+
+  --conflict-ink: #b91c1c;
+  --conflict-bg: rgba(220, 38, 38, 0.24);
+  --conflict-stripe: rgba(220, 38, 38, 0.34);
+  --conflict-ring: #dc2626;
+
+  /* Board grid tokens */
+  --board-outer-border: #181c24;
+  --board-region-border: #181c24;
+  --board-cell-divider: rgba(24, 28, 36, 0.17);
+  --board-queen-ink: #141820;
+  --board-x-ink: rgba(20, 24, 32, 0.52);
+
+  /* 10 Distinct Light-Mode Pastel Region Colors */
+  --region-0: #d8ccfa; /* Lavender */
+  --region-1: #fad4b4; /* Apricot */
+  --region-2: #bbe0fa; /* Sky */
+  --region-3: #bee8c6; /* Sage */
+  --region-4: #f9c6cf; /* Rose */
+  --region-5: #f8eaad; /* Butter */
+  --region-6: #b3e8e2; /* Mint */
+  --region-7: #c6d1fa; /* Periwinkle */
+  --region-8: #f6c8b6; /* Peach */
+  --region-9: #eac5f2; /* Lilac */
+}
+
+.dark {
+  --bg-canvas: #0f1218;
+  --bg-surface: #181d27;
+  --bg-subtle: #222938;
+  --bg-hover: #2b3447;
+  --text-primary: #f1f5f9;
+  --text-secondary: #a3b1c6;
+  --text-muted: #7b889e;
+  --border-hairline: rgba(241, 245, 249, 0.09);
+  --border-strong: rgba(241, 245, 249, 0.18);
+
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent-contrast: #0f1218;
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+
+  --conflict-ink: #fecaca;
+  --conflict-bg: rgba(239, 68, 68, 0.34);
+  --conflict-stripe: rgba(248, 113, 113, 0.42);
+  --conflict-ring: #f87171;
+
+  /* Board grid tokens (Dark mode) */
+  --board-outer-border: #07090d;
+  --board-region-border: #07090d;
+  --board-cell-divider: rgba(241, 245, 249, 0.14);
+  --board-queen-ink: #f8fafc;
+  --board-x-ink: rgba(248, 250, 252, 0.56);
+
+  /* 10 Distinct Dark-Mode Muted-Pastel Jewel Region Colors */
+  --region-0: #4c3e75; /* Deep Lavender */
+  --region-1: #734b2e; /* Warm Amber */
+  --region-2: #2b5473; /* Slate Sky */
+  --region-3: #2c5c42; /* Deep Sage */
+  --region-4: #733747; /* Dusty Rose */
+  --region-5: #695c29; /* Olive Gold */
+  --region-6: #245c5c; /* Deep Mint */
+  --region-7: #38467a; /* Periwinkle Dusk */
+  --region-8: #704136; /* Muted Peach */
+  --region-9: #613a6e; /* Soft Plum */
+}
