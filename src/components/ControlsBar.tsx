@@ -21,17 +21,12 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
   onHint,
 }) => {
   return (
-    <div className="w-full max-w-[min(92vw,460px)] lg:max-w-[500px] mx-auto grid grid-cols-3 gap-2.5">
+    <div className="w-full max-w-[min(92vw,460px)] lg:max-w-[500px] mx-auto grid grid-cols-3 gap-3 pt-1">
       <button
         type="button"
         onClick={onUndo}
         disabled={!canUndo}
-        className="min-h-[48px] px-3 py-2.5 rounded-xl border font-medium text-sm flex items-center justify-center gap-2 whitespace-nowrap transition-transform active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
-          color: 'var(--text-primary)',
-        }}
+        className="pf-btn-alt min-h-[48px] px-3 py-2.5 text-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
       >
         <RotateCcw className="w-4 h-4 shrink-0" />
         <span>Undo</span>
@@ -41,12 +36,7 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
         type="button"
         onClick={onClear}
         disabled={!canClear}
-        className="min-h-[48px] px-3 py-2.5 rounded-xl border font-medium text-sm flex items-center justify-center gap-2 whitespace-nowrap transition-transform active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
-          color: 'var(--text-primary)',
-        }}
+        className="pf-btn-alt min-h-[48px] px-3 py-2.5 text-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
       >
         <Trash2 className="w-4 h-4 shrink-0" />
         <span>Clear</span>
@@ -56,12 +46,7 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
         type="button"
         onClick={onHint}
         disabled={isWon}
-        className="min-h-[48px] px-3 py-2.5 rounded-xl border font-medium text-sm flex items-center justify-center gap-2 whitespace-nowrap transition-transform active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
-          color: 'var(--text-primary)',
-        }}
+        className="pf-btn-alt min-h-[48px] px-3 py-2.5 text-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
       >
         <Lightbulb className="w-4 h-4 shrink-0" />
         <span>Hint{hintsUsed > 0 ? ` (${hintsUsed})` : ''}</span>

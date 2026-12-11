@@ -17,13 +17,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
       <button
         type="button"
         onClick={() => void install()}
-        className={`flex items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-          compact ? 'min-h-[40px] px-3.5 text-xs' : 'w-full min-h-[44px] px-4 text-sm'
+        className={`pf-btn flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+          compact ? 'min-h-[42px] px-4 text-xs' : 'w-full min-h-[46px] px-5 text-sm'
         }`}
-        style={{
-          backgroundColor: 'var(--accent)',
-          color: 'var(--accent-contrast)',
-        }}
       >
         <Download className="w-4 h-4 shrink-0" />
         <span>Install App</span>
@@ -37,14 +33,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className={`flex items-center justify-center gap-2 rounded-xl border font-medium whitespace-nowrap transition-colors hover:bg-[var(--bg-subtle)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-            compact ? 'min-h-[40px] px-3.5 text-xs' : 'w-full min-h-[44px] px-4 text-sm'
+          className={`pf-btn-alt flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+            compact ? 'min-h-[42px] px-4 text-xs' : 'w-full min-h-[46px] px-5 text-sm'
           }`}
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-primary)',
-          }}
         >
           <Share className="w-4 h-4 shrink-0" />
           <span>Add to Home Screen</span>
@@ -52,7 +43,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
 
         {showIOSGuide && (
           <div
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-4"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-4"
             onClick={() => setShowIOSGuide(false)}
           >
             <div
@@ -60,23 +51,19 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
               aria-modal="true"
               aria-labelledby="ios-install-title"
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-2xl border p-6 shadow-xl"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-hairline)',
-              }}
+              className="pf-card w-full max-w-sm rounded-[28px] p-6"
             >
               <div className="flex items-center justify-between mb-3">
-                <h3 id="ios-install-title" className="text-base font-semibold">
+                <h3 id="ios-install-title" className="text-lg font-extrabold tracking-tight">
                   Install Queens on iPhone
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close"
-                  className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-lg hover:bg-[var(--bg-subtle)]"
+                  className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-full hover:bg-[var(--bg-subtle)]"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
               <ol
@@ -99,11 +86,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-5 w-full min-h-[44px] rounded-xl text-sm font-medium"
-                style={{
-                  backgroundColor: 'var(--bg-subtle)',
-                  color: 'var(--text-primary)',
-                }}
+                className="pf-btn mt-5 w-full min-h-[46px] text-sm cursor-pointer"
               >
                 Done
               </button>

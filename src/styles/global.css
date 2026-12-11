@@ -1,4 +1,4 @@
-/* Global layout, iOS Safari PWA protections, typography, and motion */
+/* Global layout, portfolio-matched neo-brutalist primitives, iOS Safari PWA protections, and motion */
 
 html,
 body {
@@ -7,7 +7,7 @@ body {
   padding: 0;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -18,6 +18,15 @@ body {
   letter-spacing: 0.008em;
 }
 
+:focus-visible {
+  outline: 3px solid var(--pf-yellow);
+  outline-offset: 2px;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
 .font-mono-tabular {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
@@ -25,6 +34,69 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Portfolio signature tactile button & card primitives */
+.pf-btn {
+  background-color: var(--pf-yellow);
+  color: var(--pf-ink);
+  border: 3px solid var(--pf-ink);
+  border-radius: 999px;
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--pf-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+
+.pf-btn:hover:not(:disabled) {
+  background-color: var(--pf-pink);
+}
+
+.pf-btn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--pf-ink);
+}
+
+.pf-btn-alt {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 3px solid var(--brutal-border);
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--brutal-shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.pf-btn-alt:hover:not(:disabled) {
+  background-color: var(--pf-mint);
+  color: var(--pf-ink);
+}
+
+.pf-btn-alt:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--brutal-shadow);
+}
+
+.pf-card {
+  background-color: var(--bg-surface);
+  border: 3px solid var(--brutal-border);
+  box-shadow: 6px 6px 0 var(--brutal-shadow);
+}
+
+.pf-difficulty-card {
+  border: 3px solid var(--pf-ink);
+  box-shadow: 6px 6px 0 var(--pf-ink);
+  color: var(--pf-ink);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-difficulty-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--pf-ink);
+}
+
+.pf-difficulty-card:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--pf-ink);
 }
 
 /* iOS Safe Area Utilities */
@@ -79,10 +151,10 @@ body {
 
 @keyframes hint-pulse {
   0% {
-    box-shadow: inset 0 0 0 0 var(--accent);
+    box-shadow: inset 0 0 0 0 var(--conflict-ring);
   }
   40% {
-    box-shadow: inset 0 0 0 4px var(--accent);
+    box-shadow: inset 0 0 0 4px var(--conflict-ring);
   }
   100% {
     box-shadow: inset 0 0 0 0 transparent;

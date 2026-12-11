@@ -11,7 +11,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
       onClick={onDismiss}
     >
       <div
@@ -19,27 +19,36 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) =
         aria-modal="true"
         aria-labelledby="welcome-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-md max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-2xl border shadow-2xl overflow-hidden"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
-        }}
+        className="pf-card w-full sm:max-w-md max-h-[90dvh] flex flex-col rounded-t-[32px] sm:rounded-[28px] overflow-hidden"
       >
         {/* Header */}
         <div
-          className="px-6 pt-5 pb-4 border-b flex items-center justify-between gap-3 shrink-0"
-          style={{ borderColor: 'var(--border-hairline)' }}
+          className="px-6 pt-5 pb-4 border-b-2 flex items-center justify-between gap-3 shrink-0"
+          style={{
+            backgroundColor: 'var(--topbar-bg)',
+            color: 'var(--topbar-ink)',
+            borderColor: 'var(--pf-ink)',
+          }}
         >
           <div className="flex items-center gap-2.5">
-            <svg viewBox="0 0 32 32" className="w-6 h-6 shrink-0" aria-hidden="true">
-              <rect width="32" height="32" rx="8" fill="#181C24" />
-              <path
-                d="M7.5 22.5H24.5L26 12L20.5 16L16 9.5L11.5 16L6 12L7.5 22.5Z"
-                fill="#FFFFFF"
+            <svg viewBox="0 0 32 32" className="w-7 h-7 shrink-0" aria-hidden="true">
+              <rect
+                x="1.5"
+                y="1.5"
+                width="29"
+                height="29"
+                rx="8"
+                fill="#05061A"
+                stroke="#FFD83D"
+                strokeWidth="2.5"
               />
-              <rect x="7.5" y="24" width="17" height="2" rx="1" fill="#D8CCFA" />
+              <path
+                d="M7.5 22H24.5L26 12L20.5 16L16 9.5L11.5 16L6 12L7.5 22Z"
+                fill="#FFFDF7"
+              />
+              <rect x="7.5" y="23.5" width="17" height="2.4" rx="1.2" fill="#FFD83D" />
             </svg>
-            <h2 id="welcome-modal-title" className="text-lg font-bold tracking-tight">
+            <h2 id="welcome-modal-title" className="text-xl font-extrabold tracking-tight">
               Welcome to Queens
             </h2>
           </div>
@@ -48,7 +57,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) =
             type="button"
             onClick={onDismiss}
             aria-label="Close welcome guide"
-            className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-xl hover:bg-[var(--bg-subtle)]"
+            className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -60,7 +69,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) =
           style={{ paddingBottom: 'calc(1.75rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <div className="space-y-2.5">
-            <h3 className="text-sm font-semibold">How to Play</h3>
+            <h3 className="text-base font-extrabold tracking-tight">How to Play</h3>
             <ul
               className="space-y-1.5 text-sm leading-relaxed"
               style={{ color: 'var(--text-secondary)' }}
@@ -80,16 +89,16 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) =
             </ul>
 
             <div
-              className="rounded-xl border px-3.5 py-3 text-xs leading-relaxed space-y-1"
+              className="rounded-2xl border-2 px-4 py-3 text-xs leading-relaxed space-y-1"
               style={{
                 backgroundColor: 'var(--bg-canvas)',
-                borderColor: 'var(--border-hairline)',
+                borderColor: 'var(--brutal-border)',
                 color: 'var(--text-secondary)',
               }}
             >
               <div>
                 <strong style={{ color: 'var(--text-primary)' }}>Tap</strong> any square to cycle:{' '}
-                <span className="font-mono-tabular">Empty → X → Queen</span>.
+                <span className="font-mono-tabular font-semibold">Empty → X → Queen</span>.
               </div>
               <div>
                 <strong style={{ color: 'var(--text-primary)' }}>Drag</strong> across squares to
@@ -102,18 +111,14 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({ open, onDismiss }) =
             </div>
           </div>
 
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs leading-relaxed font-medium" style={{ color: 'var(--text-muted)' }}>
             Works 100% offline—your active board and stats are saved automatically on this device.
           </p>
 
           <button
             type="button"
             onClick={onDismiss}
-            className="w-full min-h-[48px] rounded-xl font-semibold text-sm transition-transform active:scale-[0.98]"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-contrast)',
-            }}
+            className="pf-btn w-full min-h-[48px] text-sm cursor-pointer"
           >
             Start Playing
           </button>

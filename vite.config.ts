@@ -28,8 +28,8 @@ export default defineConfig(() => {
           short_name: 'Queens',
           description:
             'Offline-first, ad-free Queens logic puzzle PWA with endless Easy, Medium, and Hard boards.',
-          theme_color: '#4F46E5',
-          background_color: '#F7F8FA',
+          theme_color: '#1A2290',
+          background_color: '#F3F1FF',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: base,

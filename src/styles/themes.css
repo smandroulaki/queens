@@ -1,23 +1,40 @@
-/* Light & Dark theme design tokens and pastel region color palettes */
+/* Design tokens matched to smandroulaki.github.io (Cobalt, Paper, Ink, Pink, Yellow, Mint) */
 
 :root {
-  --bg-canvas: #f7f8fa;
-  --bg-surface: #ffffff;
-  --bg-subtle: #eef0f5;
-  --bg-hover: #e5e8f0;
-  --text-primary: #141820;
-  --text-secondary: #545d6d;
-  --text-muted: #768092;
-  --border-hairline: rgba(20, 24, 32, 0.09);
-  --border-strong: rgba(20, 24, 32, 0.18);
+  /* Portfolio core signature tokens */
+  --pf-cobalt: #1a2290;
+  --pf-ink: #05061a;
+  --pf-paper: #f3f1ff;
+  --pf-cream: #fffdf7;
+  --pf-pink: #ff4fa3;
+  --pf-yellow: #ffd83d;
+  --pf-mint: #3ee6b0;
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: rgba(79, 70, 229, 0.1);
-  --accent-contrast: #ffffff;
+  /* App semantic surfaces (Light mode: paper sheet + warm ivory cards + cobalt topbar) */
+  --bg-canvas: #f3f1ff;
+  --bg-surface: #fffdf7;
+  --bg-subtle: #e6e2ff;
+  --bg-hover: #dbd5ff;
+  --topbar-bg: #1a2290;
+  --topbar-ink: #fffdf7;
 
-  --success: #15803d;
-  --success-soft: rgba(21, 128, 61, 0.12);
+  --text-primary: #05061a;
+  --text-secondary: #32365c;
+  --text-muted: #555980;
+  --border-hairline: rgba(5, 6, 26, 0.16);
+  --border-strong: #05061a;
+  --brutal-border: #05061a;
+  --brutal-shadow: #05061a;
+
+  /* Primary interactive accent (Portfolio sunshine yellow CTA with ink text) */
+  --accent: #ffd83d;
+  --accent-hover: #ff4fa3;
+  --accent-soft: rgba(26, 34, 144, 0.12);
+  --accent-contrast: #05061a;
+  --notice-ink: #1a2290;
+
+  --success: #0f7653;
+  --success-soft: rgba(62, 230, 176, 0.28);
 
   --conflict-ink: #b91c1c;
   --conflict-bg: rgba(220, 38, 38, 0.24);
@@ -25,65 +42,82 @@
   --conflict-ring: #dc2626;
 
   /* Board grid tokens */
-  --board-outer-border: #181c24;
-  --board-region-border: #181c24;
-  --board-cell-divider: rgba(24, 28, 36, 0.17);
-  --board-queen-ink: #141820;
-  --board-x-ink: rgba(20, 24, 32, 0.52);
+  --board-outer-border: #05061a;
+  --board-region-border: #05061a;
+  --board-cell-divider: rgba(5, 6, 26, 0.18);
+  --board-queen-ink: #05061a;
+  --board-x-ink: rgba(5, 6, 26, 0.56);
 
-  /* 10 Distinct Light-Mode Pastel Region Colors */
-  --region-0: #d8ccfa; /* Lavender */
-  --region-1: #fad4b4; /* Apricot */
-  --region-2: #bbe0fa; /* Sky */
-  --region-3: #bee8c6; /* Sage */
-  --region-4: #f9c6cf; /* Rose */
-  --region-5: #f8eaad; /* Butter */
-  --region-6: #b3e8e2; /* Mint */
-  --region-7: #c6d1fa; /* Periwinkle */
-  --region-8: #f6c8b6; /* Peach */
-  --region-9: #eac5f2; /* Lilac */
+  /* 10 Distinct Light-Mode Pastel Region Colors harmonized with the portfolio palette */
+  --region-0: #d6c8ff; /* Soft Periwinkle-Lavender */
+  --region-1: #ffd4b3; /* Apricot */
+  --region-2: #bae6ff; /* Clear Sky */
+  --region-3: #a8f2d4; /* Portfolio Soft Mint */
+  --region-4: #ffb8da; /* Portfolio Soft Pink */
+  --region-5: #ffea94; /* Portfolio Soft Yellow */
+  --region-6: #b8f0ea; /* Aqua */
+  --region-7: #c5d2ff; /* Soft Cobalt Tint */
+  --region-8: #ffc4b8; /* Coral Peach */
+  --region-9: #ebbfff; /* Lilac */
 }
 
 .dark {
-  --bg-canvas: #0f1218;
-  --bg-surface: #181d27;
-  --bg-subtle: #222938;
-  --bg-hover: #2b3447;
-  --text-primary: #f1f5f9;
-  --text-secondary: #a3b1c6;
-  --text-muted: #7b889e;
-  --border-hairline: rgba(241, 245, 249, 0.09);
-  --border-strong: rgba(241, 245, 249, 0.18);
+  /* Portfolio core signature tokens */
+  --pf-cobalt: #1a2290;
+  --pf-ink: #05061a;
+  --pf-paper: #f3f1ff;
+  --pf-cream: #fffdf7;
+  --pf-pink: #ff4fa3;
+  --pf-yellow: #ffd83d;
+  --pf-mint: #3ee6b0;
 
-  --accent: #818cf8;
-  --accent-hover: #6366f1;
-  --accent-soft: rgba(129, 140, 248, 0.16);
-  --accent-contrast: #0f1218;
+  /* App semantic surfaces (Dark mode: deep midnight cobalt canvas + indigo panels) */
+  --bg-canvas: #13184d;
+  --bg-surface: #1d2366;
+  --bg-subtle: #283082;
+  --bg-hover: #333c99;
+  --topbar-bg: #0c1038;
+  --topbar-ink: #fffdf7;
 
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.14);
+  --text-primary: #fffdf7;
+  --text-secondary: #cfd3f8;
+  --text-muted: #9da4de;
+  --border-hairline: rgba(243, 241, 255, 0.18);
+  --border-strong: rgba(243, 241, 255, 0.72);
+  --brutal-border: rgba(243, 241, 255, 0.88);
+  --brutal-shadow: #05061a;
+
+  /* Primary interactive accent */
+  --accent: #ffd83d;
+  --accent-hover: #ff4fa3;
+  --accent-soft: rgba(255, 216, 61, 0.18);
+  --accent-contrast: #05061a;
+  --notice-ink: #ffd83d;
+
+  --success: #3ee6b0;
+  --success-soft: rgba(62, 230, 176, 0.18);
 
   --conflict-ink: #fecaca;
-  --conflict-bg: rgba(239, 68, 68, 0.34);
-  --conflict-stripe: rgba(248, 113, 113, 0.42);
+  --conflict-bg: rgba(239, 68, 68, 0.36);
+  --conflict-stripe: rgba(248, 113, 113, 0.44);
   --conflict-ring: #f87171;
 
   /* Board grid tokens (Dark mode) */
-  --board-outer-border: #07090d;
-  --board-region-border: #07090d;
-  --board-cell-divider: rgba(241, 245, 249, 0.14);
-  --board-queen-ink: #f8fafc;
-  --board-x-ink: rgba(248, 250, 252, 0.56);
+  --board-outer-border: #05061a;
+  --board-region-border: #05061a;
+  --board-cell-divider: rgba(255, 253, 247, 0.16);
+  --board-queen-ink: #fffdf7;
+  --board-x-ink: rgba(255, 253, 247, 0.62);
 
-  /* 10 Distinct Dark-Mode Muted-Pastel Jewel Region Colors */
-  --region-0: #4c3e75; /* Deep Lavender */
-  --region-1: #734b2e; /* Warm Amber */
-  --region-2: #2b5473; /* Slate Sky */
-  --region-3: #2c5c42; /* Deep Sage */
-  --region-4: #733747; /* Dusty Rose */
-  --region-5: #695c29; /* Olive Gold */
-  --region-6: #245c5c; /* Deep Mint */
-  --region-7: #38467a; /* Periwinkle Dusk */
-  --region-8: #704136; /* Muted Peach */
-  --region-9: #613a6e; /* Soft Plum */
+  /* 10 Distinct Dark-Mode Jewel Region Colors harmonized with deep cobalt */
+  --region-0: #55428a; /* Deep Lavender */
+  --region-1: #825230; /* Warm Amber */
+  --region-2: #2b5a82; /* Cobalt Sky */
+  --region-3: #1f6b54; /* Deep Mint */
+  --region-4: #8a3562; /* Deep Raspberry */
+  --region-5: #786522; /* Warm Ochre */
+  --region-6: #24686e; /* Deep Teal */
+  --region-7: #3a4c94; /* Royal Periwinkle */
+  --region-8: #7d443c; /* Terracotta */
+  --region-9: #6e3d80; /* Rich Plum */
 }

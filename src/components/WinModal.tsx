@@ -38,7 +38,7 @@ export const WinModal: React.FC<WinModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -46,24 +46,33 @@ export const WinModal: React.FC<WinModalProps> = ({
         aria-modal="true"
         aria-labelledby="win-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl border p-6 pb-8 shadow-2xl text-center space-y-5"
+        className="pf-card w-full sm:max-w-sm rounded-t-[32px] sm:rounded-[28px] p-6 pb-8 text-center space-y-5"
         style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
           paddingBottom: 'calc(2rem + env(safe-area-inset-bottom, 0px))',
         }}
       >
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <div
-            className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center"
-            style={{ backgroundColor: 'var(--success-soft)', color: 'var(--success)' }}
+            className="w-13 h-13 rounded-2xl mx-auto flex items-center justify-center"
+            style={{
+              backgroundColor: 'var(--pf-mint)',
+              color: 'var(--pf-ink)',
+              border: '3px solid var(--pf-ink)',
+              boxShadow: '3px 3px 0 var(--pf-ink)',
+            }}
           >
-            <CheckCircle2 className="w-6 h-6" />
+            <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
           </div>
-          <h2 id="win-modal-title" className="text-xl font-bold tracking-tight">
+          <p
+            className="font-handwritten text-2xl leading-none pt-1 -rotate-2 inline-block"
+            style={{ color: 'var(--pf-pink)' }}
+          >
+            nicely done!
+          </p>
+          <h2 id="win-modal-title" className="text-2xl font-extrabold tracking-tight">
             {title}
           </h2>
-          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
             {puzzle.size}×{puzzle.size} board ·{' '}
             {hintsUsed === 0
               ? 'Unassisted solve'
@@ -72,13 +81,13 @@ export const WinModal: React.FC<WinModalProps> = ({
         </div>
 
         <div
-          className="rounded-xl border py-4 px-5"
+          className="rounded-2xl border-2 py-4 px-5"
           style={{
             backgroundColor: 'var(--bg-canvas)',
-            borderColor: 'var(--border-hairline)',
+            borderColor: 'var(--brutal-border)',
           }}
         >
-          <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+          <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
             Completion Time
           </div>
           <div className="font-mono-tabular text-3xl font-bold mt-1">
@@ -86,29 +95,21 @@ export const WinModal: React.FC<WinModalProps> = ({
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <button
             type="button"
             onClick={onNextPuzzle}
-            className="w-full min-h-[48px] rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-contrast)',
-            }}
+            className="pf-btn w-full min-h-[48px] text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Next {DIFFICULTY_META[diff].label} Puzzle</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
           </button>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={onReplay}
-              className="min-h-[44px] rounded-xl border text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-[var(--bg-subtle)]"
-              style={{
-                borderColor: 'var(--border-hairline)',
-                color: 'var(--text-primary)',
-              }}
+              className="pf-btn-alt min-h-[44px] text-sm flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Replay</span>
@@ -117,11 +118,7 @@ export const WinModal: React.FC<WinModalProps> = ({
             <button
               type="button"
               onClick={onBackHome}
-              className="min-h-[44px] rounded-xl border text-sm font-medium flex items-center justify-center hover:bg-[var(--bg-subtle)]"
-              style={{
-                borderColor: 'var(--border-hairline)',
-                color: 'var(--text-primary)',
-              }}
+              className="pf-btn-alt min-h-[44px] text-sm flex items-center justify-center cursor-pointer"
             >
               Home
             </button>

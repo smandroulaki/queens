@@ -9,12 +9,12 @@ import zlib from 'zlib';
 
 type RGB = [number, number, number];
 
-const DARK_BG: RGB = [24, 28, 36];
-const Q0: RGB = [216, 204, 250]; // Lavender
-const Q1: RGB = [250, 212, 180]; // Apricot
-const Q2: RGB = [187, 224, 250]; // Sky
-const Q3: RGB = [190, 232, 198]; // Sage
-const WHITE: RGB = [255, 255, 255];
+const DARK_BG: RGB = [5, 6, 26]; // Portfolio Ink (#05061A)
+const Q0: RGB = [26, 34, 144]; // Portfolio Cobalt (#1A2290)
+const Q1: RGB = [255, 79, 163]; // Portfolio Pink (#FF4FA3)
+const Q2: RGB = [62, 230, 176]; // Portfolio Mint (#3EE6B0)
+const Q3: RGB = [255, 216, 61]; // Portfolio Yellow (#FFD83D)
+const WHITE: RGB = [255, 253, 247]; // Portfolio Warm Cream (#FFFDF7)
 
 function crc32(buf: Buffer): number {
   let c = 0xffffffff;
@@ -123,18 +123,21 @@ function sampleIcon(nx: number, ny: number, maskable: boolean): [number, number,
       col = DARK_BG;
     }
 
-    // Geometric crown body + base bar
-    if (pointInPolygon(u, v, CROWN_POLY) || inRoundedRect(u, v, 162, 344, 188, 20, 10)) {
+    // Geometric crown body + yellow base bar
+    if (pointInPolygon(u, v, CROWN_POLY)) {
       col = WHITE;
     }
+    if (inRoundedRect(u, v, 162, 344, 188, 20, 10)) {
+      col = Q3;
+    }
 
-    // Three jewel tips
+    // Three jewel tips (pink, yellow, mint)
     const d1 = (u - 142) ** 2 + (v - 192) ** 2;
     const d2 = (u - 256) ** 2 + (v - 156) ** 2;
     const d3 = (u - 370) ** 2 + (v - 192) ** 2;
     if (d1 <= 15 * 15) col = Q1;
-    if (d2 <= 17 * 17) col = Q0;
-    if (d3 <= 15 * 15) col = Q3;
+    if (d2 <= 17 * 17) col = Q3;
+    if (d3 <= 15 * 15) col = Q2;
   }
 
   return [col[0], col[1], col[2], 255];

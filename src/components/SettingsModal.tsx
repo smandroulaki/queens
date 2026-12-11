@@ -28,7 +28,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -36,25 +36,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         aria-modal="true"
         aria-labelledby="settings-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border shadow-2xl overflow-hidden"
+        className="pf-card w-full sm:max-w-md rounded-t-[32px] sm:rounded-[28px] overflow-hidden"
         style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
           paddingBottom: 'env(safe-area-inset-bottom, 0px)',
         }}
       >
         <div
-          className="px-5 py-4 border-b flex items-center justify-between"
+          className="px-5 py-4 border-b-2 flex items-center justify-between"
           style={{ borderColor: 'var(--border-hairline)' }}
         >
-          <h2 id="settings-modal-title" className="text-lg font-bold tracking-tight">
+          <h2 id="settings-modal-title" className="text-xl font-extrabold tracking-tight">
             Settings
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-xl hover:bg-[var(--bg-subtle)]"
+            className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-full hover:bg-[var(--bg-subtle)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -63,12 +61,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="p-5 space-y-5">
           {/* Appearance */}
           <div className="space-y-2.5">
-            <span className="block text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+            <span className="block text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
               Appearance
             </span>
             <div
-              className="grid grid-cols-3 gap-1 p-1 rounded-xl"
-              style={{ backgroundColor: 'var(--bg-subtle)' }}
+              className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl border-2"
+              style={{
+                backgroundColor: 'var(--bg-canvas)',
+                borderColor: 'var(--brutal-border)',
+              }}
               role="group"
               aria-label="Color theme"
             >
@@ -79,12 +80,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     key={opt.value}
                     type="button"
                     onClick={() => onUpdatePreferences({ theme: opt.value })}
-                    className={`min-h-[40px] px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
-                      active ? 'shadow-xs' : 'hover:opacity-80'
-                    }`}
+                    className="min-h-[40px] px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
                     style={{
-                      backgroundColor: active ? 'var(--bg-surface)' : 'transparent',
-                      color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                      backgroundColor: active ? 'var(--pf-yellow)' : 'transparent',
+                      color: active ? 'var(--pf-ink)' : 'var(--text-secondary)',
+                      border: active ? '2px solid var(--pf-ink)' : '2px solid transparent',
                     }}
                   >
                     {opt.icon}
@@ -97,15 +97,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* Gameplay Toggles */}
           <div
-            className="divide-y rounded-xl border overflow-hidden"
+            className="divide-y-2 rounded-2xl border-2 overflow-hidden"
             style={{
-              borderColor: 'var(--border-hairline)',
+              borderColor: 'var(--brutal-border)',
               backgroundColor: 'var(--bg-canvas)',
             }}
           >
             <div className="px-4 py-3.5 flex items-center justify-between gap-4">
               <div>
-                <div className="text-sm font-medium">Hide Timer</div>
+                <div className="text-sm font-bold">Hide Timer</div>
                 <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                   Keeps timing quietly in the background for stats
                 </div>
@@ -115,15 +115,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 role="switch"
                 aria-checked={preferences.hideTimer}
                 onClick={() => onUpdatePreferences({ hideTimer: !preferences.hideTimer })}
-                className="relative w-12 h-7 rounded-full transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="relative w-12 h-7 rounded-full border-2 transition-colors shrink-0 cursor-pointer"
                 style={{
-                  backgroundColor: preferences.hideTimer ? 'var(--accent)' : 'var(--border-strong)',
+                  backgroundColor: preferences.hideTimer ? 'var(--pf-mint)' : 'var(--bg-subtle)',
+                  borderColor: 'var(--pf-ink)',
                 }}
               >
                 <span
-                  className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                    preferences.hideTimer ? 'translate-x-6' : 'translate-x-1'
+                  className={`block w-4.5 h-4.5 rounded-full border-2 transition-transform ${
+                    preferences.hideTimer ? 'translate-x-5.5' : 'translate-x-0.5'
                   }`}
+                  style={{
+                    backgroundColor: '#FFFDF7',
+                    borderColor: 'var(--pf-ink)',
+                  }}
                 />
               </button>
             </div>
@@ -139,7 +144,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <VolumeX className="w-4 h-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
                 )}
                 <div>
-                  <div className="text-sm font-medium">Sound Effects</div>
+                  <div className="text-sm font-bold">Sound Effects</div>
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     Subtle chimes on placements and wins
                   </div>
@@ -150,17 +155,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 role="switch"
                 aria-checked={preferences.soundEnabled}
                 onClick={() => onUpdatePreferences({ soundEnabled: !preferences.soundEnabled })}
-                className="relative w-12 h-7 rounded-full transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="relative w-12 h-7 rounded-full border-2 transition-colors shrink-0 cursor-pointer"
                 style={{
-                  backgroundColor: preferences.soundEnabled
-                    ? 'var(--accent)'
-                    : 'var(--border-strong)',
+                  backgroundColor: preferences.soundEnabled ? 'var(--pf-mint)' : 'var(--bg-subtle)',
+                  borderColor: 'var(--pf-ink)',
                 }}
               >
                 <span
-                  className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                    preferences.soundEnabled ? 'translate-x-6' : 'translate-x-1'
+                  className={`block w-4.5 h-4.5 rounded-full border-2 transition-transform ${
+                    preferences.soundEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
                   }`}
+                  style={{
+                    backgroundColor: '#FFFDF7',
+                    borderColor: 'var(--pf-ink)',
+                  }}
                 />
               </button>
             </div>
@@ -173,11 +181,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClose();
               onOpenWelcome();
             }}
-            className="w-full min-h-[42px] rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 hover:bg-[var(--bg-subtle)]"
-            style={{
-              borderColor: 'var(--border-hairline)',
-              color: 'var(--text-secondary)',
-            }}
+            className="pf-btn-alt w-full min-h-[44px] text-xs flex items-center justify-center gap-2 cursor-pointer"
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
             <span>How to Play</span>

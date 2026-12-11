@@ -17,11 +17,12 @@ interface PackSelectorProps {
 
 const DIFFICULTIES: Array<{
   id: Difficulty;
-  swatchVar: string;
+  bgVar: string;
+  cornerClass: string;
 }> = [
-  { id: 'easy', swatchVar: 'var(--region-3)' },
-  { id: 'medium', swatchVar: 'var(--region-2)' },
-  { id: 'hard', swatchVar: 'var(--region-0)' },
+  { id: 'easy', bgVar: 'var(--pf-mint)', cornerClass: 'rounded-[24px] sm:rounded-tr-[56px]' },
+  { id: 'medium', bgVar: 'var(--pf-yellow)', cornerClass: 'rounded-[24px] sm:rounded-tl-[56px]' },
+  { id: 'hard', bgVar: 'var(--pf-pink)', cornerClass: 'rounded-[24px] sm:rounded-br-[56px]' },
 ];
 
 export const PackSelector: React.FC<PackSelectorProps> = ({
@@ -60,20 +61,26 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   );
 
   return (
-    <main className="max-w-3xl mx-auto px-4 pt-8 sm:pt-14 pb-16 space-y-6">
-      <div className="space-y-1.5">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight [text-wrap:balance]">
+    <main className="max-w-3xl mx-auto px-4 pt-8 sm:pt-14 pb-16 space-y-7">
+      <div className="space-y-1">
+        <p
+          className="font-handwritten text-2xl sm:text-3xl leading-none -rotate-2 inline-block"
+          style={{ color: 'var(--pf-pink)' }}
+        >
+          ready for a puzzle?
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] [text-wrap:balance]">
           Choose a difficulty
         </h1>
-        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Endless unique puzzles, saved automatically offline.
+        <p className="text-sm sm:text-base pt-1" style={{ color: 'var(--text-secondary)' }}>
+          Endless unique boards, saved automatically offline.
         </p>
       </div>
 
-      {/* 3 Solid Difficulty Buttons: Easy, Medium, Hard */}
-      <section className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          {DIFFICULTIES.map(({ id, swatchVar }) => {
+      {/* 3 Solid Neo-Brutalist Difficulty Cards matching smandroulaki.github.io */}
+      <section className="space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+          {DIFFICULTIES.map(({ id, bgVar, cornerClass }) => {
             const meta = DIFFICULTY_META[id];
             const solved = solvedCounts[id];
             const paused = hasPaused[id];
@@ -83,28 +90,28 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 key={id}
                 type="button"
                 onClick={() => onPlayDifficulty(id)}
-                className="group min-h-[82px] sm:min-h-[120px] p-5 rounded-2xl border-2 text-left flex sm:flex-col items-center sm:items-start justify-between gap-3 transition-transform hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className={`pf-difficulty-card group min-h-[88px] sm:min-h-[156px] p-5 sm:p-6 text-left flex sm:flex-col items-center sm:items-start justify-between gap-3 cursor-pointer ${cornerClass}`}
                 style={{
-                  backgroundColor: swatchVar,
-                  borderColor: paused ? 'var(--board-region-border)' : 'transparent',
-                  color: 'var(--board-queen-ink)',
+                  backgroundColor: bgVar,
                 }}
               >
                 <div className="flex sm:w-full items-center justify-between gap-3">
-                  <span className="text-lg font-bold tracking-tight whitespace-nowrap">
+                  <span className="text-2xl font-extrabold tracking-[-0.02em] whitespace-nowrap">
                     {meta.label}
                   </span>
-                  <ChevronRight className="w-4 h-4 hidden sm:block opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ChevronRight className="w-5 h-5 hidden sm:block stroke-[2.5] group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </div>
 
-                <div className="flex sm:w-full items-center justify-between gap-2 text-xs">
-                  <span className="font-mono-tabular font-medium opacity-80 whitespace-nowrap">
+                <div className="flex sm:w-full items-center justify-between gap-2 text-sm">
+                  <span className="font-mono-tabular font-bold whitespace-nowrap opacity-85">
                     {solved} solved
                   </span>
                   {paused ? (
-                    <span className="font-semibold whitespace-nowrap">Resume</span>
+                    <span className="font-extrabold underline decoration-2 underline-offset-2 whitespace-nowrap">
+                      Resume
+                    </span>
                   ) : (
-                    <ChevronRight className="w-4 h-4 sm:hidden opacity-60 shrink-0" />
+                    <ChevronRight className="w-5 h-5 sm:hidden stroke-[2.5] shrink-0" />
                   )}
                 </div>
               </button>
@@ -112,7 +119,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           })}
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end pt-1">
           <PWAInstallButton compact />
         </div>
       </section>

@@ -102,11 +102,12 @@ export const Board: React.FC<BoardProps> = ({
         onPointerUp={finishPointer}
         onPointerCancel={finishPointer}
         onContextMenu={(e) => e.preventDefault()}
-        className="queens-board-surface grid w-full aspect-square rounded-[14px] overflow-hidden shadow-sm"
+        className="queens-board-surface grid w-full aspect-square rounded-[20px] overflow-hidden"
         style={{
           gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
-          border: '3px solid var(--board-outer-border)',
+          border: '4px solid var(--board-outer-border)',
           backgroundColor: 'var(--board-outer-border)',
+          boxShadow: '6px 6px 0 var(--brutal-shadow)',
         }}
       >
         {Array.from({ length: size * size }, (_, idx) => {

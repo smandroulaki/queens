@@ -107,21 +107,21 @@ const ActivePlayView: React.FC<ActivePlayViewProps> = ({
             {game.showConflicts && game.validation.reasons.length > 0 ? (
               <span
                 role="alert"
-                className="flex items-center gap-1.5 font-medium truncate"
+                className="flex items-center gap-1.5 font-bold truncate"
                 style={{ color: 'var(--conflict-ring)' }}
               >
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{game.validation.reasons[0]}</span>
               </span>
             ) : game.hintNotice ? (
-              <span className="font-medium truncate" style={{ color: 'var(--accent)' }}>
+              <span className="font-bold truncate" style={{ color: 'var(--notice-ink)' }}>
                 {game.hintNotice}
               </span>
             ) : game.isWon ? (
               <button
                 type="button"
                 onClick={() => game.setWinModalOpen(true)}
-                className="flex items-center gap-1.5 font-semibold"
+                className="flex items-center gap-1.5 font-bold cursor-pointer"
                 style={{ color: 'var(--success)' }}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -163,11 +163,7 @@ const ActivePlayView: React.FC<ActivePlayViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNextPuzzle(diff)}
-                className="flex-1 min-h-[46px] rounded-xl font-semibold text-sm flex items-center justify-center gap-2"
-                style={{
-                  backgroundColor: 'var(--accent)',
-                  color: 'var(--accent-contrast)',
-                }}
+                className="pf-btn flex-1 min-h-[48px] text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Next {meta.label} Puzzle</span>
               </button>
@@ -177,15 +173,9 @@ const ActivePlayView: React.FC<ActivePlayViewProps> = ({
 
         {/* Desktop Side Panel */}
         <aside className="hidden lg:flex lg:col-span-5 flex-col gap-6 pt-8">
-          <div
-            className="rounded-2xl border p-5 space-y-4"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-hairline)',
-            }}
-          >
-            <div className="space-y-1">
-              <h2 className="text-base font-semibold">Rules</h2>
+          <div className="pf-card rounded-[24px] p-6 space-y-4">
+            <div className="space-y-1.5">
+              <h2 className="text-xl font-extrabold tracking-tight">Rules</h2>
               <ul
                 className="text-sm space-y-1.5 leading-relaxed"
                 style={{ color: 'var(--text-secondary)' }}
@@ -197,7 +187,7 @@ const ActivePlayView: React.FC<ActivePlayViewProps> = ({
             </div>
 
             <div
-              className="pt-4 border-t space-y-1.5 text-xs"
+              className="pt-4 border-t-2 space-y-1.5 text-xs"
               style={{
                 borderColor: 'var(--border-hairline)',
                 color: 'var(--text-secondary)',
@@ -218,33 +208,26 @@ const ActivePlayView: React.FC<ActivePlayViewProps> = ({
             </div>
           </div>
 
-          <div
-            className="rounded-2xl border p-5 space-y-3"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-hairline)',
-            }}
-          >
-            <h2 className="text-base font-semibold">Session</h2>
+          <div className="pf-card rounded-[24px] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold tracking-tight">Session</h2>
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between">
                 <span style={{ color: 'var(--text-secondary)' }}>Board</span>
-                <span className="font-mono-tabular font-medium">
+                <span className="font-mono-tabular font-bold">
                   {puzzle.size}×{puzzle.size}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span style={{ color: 'var(--text-secondary)' }}>Hints used</span>
-                <span className="font-mono-tabular font-medium">{game.hintsUsed}</span>
+                <span className="font-mono-tabular font-bold">{game.hintsUsed}</span>
               </div>
             </div>
 
-            <div className="pt-2 flex gap-2">
+            <div className="pt-2 flex gap-3">
               <button
                 type="button"
                 onClick={() => onNextPuzzle(diff)}
-                className="flex-1 min-h-[42px] px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[var(--bg-subtle)]"
-                style={{ borderColor: 'var(--border-strong)' }}
+                className="pf-btn flex-1 min-h-[44px] px-4 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Shuffle className="w-3.5 h-3.5" />
                 <span>New {meta.label}</span>
@@ -253,11 +236,7 @@ const ActivePlayView: React.FC<ActivePlayViewProps> = ({
               <button
                 type="button"
                 onClick={game.restartPuzzle}
-                className="min-h-[42px] px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[var(--bg-subtle)]"
-                style={{
-                  borderColor: 'var(--border-hairline)',
-                  color: 'var(--text-secondary)',
-                }}
+                className="pf-btn-alt min-h-[44px] px-4 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Restart</span>
