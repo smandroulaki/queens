@@ -128,9 +128,8 @@ export const Board: React.FC<BoardProps> = ({
         className="queens-board-surface relative grid w-full aspect-square rounded-[20px] overflow-hidden"
         style={{
           gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
-          border: '4px solid var(--board-outer-border)',
+          border: '3px solid var(--board-outer-border)',
           backgroundColor: 'var(--board-outer-border)',
-          boxShadow: '6px 6px 0 var(--brutal-shadow)',
         }}
       >
         {Array.from({ length: size * size }, (_, idx) => {
@@ -164,7 +163,7 @@ export const Board: React.FC<BoardProps> = ({
             d={regionBorderPath}
             fill="none"
             stroke="var(--board-region-border)"
-            strokeWidth={8}
+            strokeWidth={7}
             strokeLinecap="square"
             strokeLinejoin="miter"
           />
