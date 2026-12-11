@@ -57,12 +57,3 @@ Optional configuration (see `.env.example`):
 - `VITE_BASE_PATH` — Base path for subpath hosting (defaults to `/`; automatically set by GitHub Actions when deploying to a project repo).
 - `VITE_GTM_ID` — Google Tag Manager container ID (optional; only loaded when analytics cookies are accepted).
 
-## Deploying to GitHub Pages
-
-The repository includes `.github/workflows/deploy.yml`, which automatically builds and deploys on pushes to `main` or `master`:
-
-1. In your GitHub repository, open **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow manually from the **Actions** tab).
-
-The workflow automatically sets `VITE_BASE_PATH` to `/<repo-name>/` for project repositories so it won't interfere with an existing `<username>.github.io` portfolio site.
