@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, RotateCcw, Shuffle } from 'lucide-react';
 import { Board } from './components/Board';
 import { ControlsBar } from './components/ControlsBar';
+import { CookieBanner } from './components/CookieBanner';
 import { PackSelector } from './components/PackSelector';
 import { SettingsModal } from './components/SettingsModal';
 import { StatsModal } from './components/StatsModal';
@@ -32,6 +33,7 @@ import {
   setLastActiveSessionKey,
 } from './state/storage';
 import { useGame } from './state/useGame';
+import { trackEvent } from './utils/analytics';
 
 interface ActivePlayViewProps {
   puzzle: Puzzle;
@@ -326,9 +328,15 @@ export default function App() {
     setCompletions(nextCompletions);
     setStreak(loadStreak());
     setSessionsVersion((v) => v + 1);
+    trackEvent('queens_puzzle_solved', {
+      difficulty: record.mode,
+      time_ms: record.timeMs,
+      hints_used: record.hintsUsed,
+    });
   }, []);
 
   const handlePlayDifficulty = useCallback((difficulty: Difficulty) => {
+    trackEvent('queens_puzzle_start', { difficulty });
     const saved = loadBoardSession(`active:${difficulty}`);
     if (saved && !saved.isWon && saved.board.some((c) => c !== 0)) {
       setActivePuzzle(saved.puzzle);
@@ -340,6 +348,7 @@ export default function App() {
   }, []);
 
   const handleNextPuzzle = useCallback((difficulty: Difficulty) => {
+    trackEvent('queens_puzzle_start', { difficulty });
     clearBoardSession(`active:${difficulty}`);
     const nextNum = countSolvedByDifficulty(loadCompletions(), difficulty) + 1;
     setActivePuzzle(takeNextPuzzle(difficulty, nextNum));
@@ -408,6 +417,8 @@ export default function App() {
       />
 
       <WelcomeModal open={welcomeOpen} onDismiss={handleDismissWelcome} />
+
+      <CookieBanner />
     </div>
   );
 }
