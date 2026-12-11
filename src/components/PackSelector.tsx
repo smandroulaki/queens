@@ -18,11 +18,10 @@ interface PackSelectorProps {
 const DIFFICULTIES: Array<{
   id: Difficulty;
   bgVar: string;
-  cornerClass: string;
 }> = [
-  { id: 'easy', bgVar: 'var(--pf-mint)', cornerClass: 'rounded-[24px] sm:rounded-tr-[56px]' },
-  { id: 'medium', bgVar: 'var(--pf-yellow)', cornerClass: 'rounded-[24px] sm:rounded-tl-[56px]' },
-  { id: 'hard', bgVar: 'var(--pf-pink)', cornerClass: 'rounded-[24px] sm:rounded-br-[56px]' },
+  { id: 'easy', bgVar: 'var(--pf-mint)' },
+  { id: 'medium', bgVar: 'var(--pf-yellow)' },
+  { id: 'hard', bgVar: 'var(--pf-pink)' },
 ];
 
 export const PackSelector: React.FC<PackSelectorProps> = ({
@@ -80,7 +79,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
       {/* 3 Solid Neo-Brutalist Difficulty Cards matching smandroulaki.github.io */}
       <section className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-          {DIFFICULTIES.map(({ id, bgVar, cornerClass }) => {
+          {DIFFICULTIES.map(({ id, bgVar }) => {
             const meta = DIFFICULTY_META[id];
             const solved = solvedCounts[id];
             const paused = hasPaused[id];
@@ -90,7 +89,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 key={id}
                 type="button"
                 onClick={() => onPlayDifficulty(id)}
-                className={`pf-difficulty-card group min-h-[88px] sm:min-h-[156px] p-5 sm:p-6 text-left flex sm:flex-col items-center sm:items-start justify-between gap-3 cursor-pointer ${cornerClass}`}
+                className="pf-difficulty-card group min-h-[88px] sm:min-h-[156px] p-5 sm:p-6 rounded-[24px] text-left flex sm:flex-col items-center sm:items-start justify-between gap-3 cursor-pointer"
                 style={{
                   backgroundColor: bgVar,
                 }}

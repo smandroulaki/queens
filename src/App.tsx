@@ -302,6 +302,10 @@ export default function App() {
       const dark =
         preferences.theme === 'dark' || (preferences.theme === 'system' && mql.matches);
       root.classList.toggle('dark', dark);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', dark ? '#0C1038' : '#1A2290');
+      }
     };
 
     apply();

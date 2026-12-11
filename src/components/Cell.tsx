@@ -7,10 +7,6 @@ interface CellProps {
   size: number;
   regionId: number;
   state: CellState;
-  borderTop: boolean;
-  borderRight: boolean;
-  borderBottom: boolean;
-  borderLeft: boolean;
   isConflictQueen: boolean;
   isConflictZone: boolean;
   isHintFlash: boolean;
@@ -24,25 +20,18 @@ export const Cell: React.FC<CellProps> = React.memo(
     size,
     regionId,
     state,
-    borderTop,
-    borderRight,
-    borderBottom,
-    borderLeft,
     isConflictQueen,
     isConflictZone,
     isHintFlash,
     isWon,
   }) => {
     const colorVar = `var(--region-${regionId % 10})`;
-    const thick = '2.5px solid var(--board-region-border)';
     const thin = '1px solid var(--board-cell-divider)';
 
     const style: React.CSSProperties = {
       backgroundColor: colorVar,
-      borderTop: row === 0 ? 'none' : borderTop ? thick : thin,
-      borderLeft: col === 0 ? 'none' : borderLeft ? thick : thin,
-      borderRight: col === size - 1 ? 'none' : borderRight ? thick : 'none',
-      borderBottom: row === size - 1 ? 'none' : borderBottom ? thick : 'none',
+      borderTop: row === 0 ? 'none' : thin,
+      borderLeft: col === 0 ? 'none' : thin,
     };
 
     const queenScale = size >= 9 ? 'w-[62%] h-[62%]' : 'w-[58%] h-[58%]';

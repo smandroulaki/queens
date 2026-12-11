@@ -91,6 +91,29 @@ export const Board: React.FC<BoardProps> = ({
     [onBoardPointerUp]
   );
 
+  const regionBorderPath = React.useMemo(() => {
+    const step = 1000 / size;
+    const segments: string[] = [];
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const reg = regions[r][c];
+        if (c < size - 1 && regions[r][c + 1] !== reg) {
+          const x = (c + 1) * step;
+          const y1 = r * step;
+          const y2 = (r + 1) * step;
+          segments.push(`M${x.toFixed(2)} ${y1.toFixed(2)}V${y2.toFixed(2)}`);
+        }
+        if (r < size - 1 && regions[r + 1][c] !== reg) {
+          const y = (r + 1) * step;
+          const x1 = c * step;
+          const x2 = (c + 1) * step;
+          segments.push(`M${x1.toFixed(2)} ${y.toFixed(2)}H${x2.toFixed(2)}`);
+        }
+      }
+    }
+    return segments.join(' ');
+  }, [regions, size]);
+
   return (
     <div className="w-full max-w-[min(92vw,460px)] lg:max-w-[500px] mx-auto">
       <div
@@ -102,7 +125,7 @@ export const Board: React.FC<BoardProps> = ({
         onPointerUp={finishPointer}
         onPointerCancel={finishPointer}
         onContextMenu={(e) => e.preventDefault()}
-        className="queens-board-surface grid w-full aspect-square rounded-[20px] overflow-hidden"
+        className="queens-board-surface relative grid w-full aspect-square rounded-[20px] overflow-hidden"
         style={{
           gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
           border: '4px solid var(--board-outer-border)',
@@ -114,10 +137,6 @@ export const Board: React.FC<BoardProps> = ({
           const r = Math.floor(idx / size);
           const c = idx % size;
           const reg = regions[r][c];
-          const borderTop = r > 0 && regions[r - 1][c] !== reg;
-          const borderLeft = c > 0 && regions[r][c - 1] !== reg;
-          const borderRight = c < size - 1 && regions[r][c + 1] !== reg;
-          const borderBottom = r < size - 1 && regions[r + 1][c] !== reg;
 
           return (
             <Cell
@@ -127,10 +146,6 @@ export const Board: React.FC<BoardProps> = ({
               size={size}
               regionId={reg}
               state={board[idx]}
-              borderTop={borderTop}
-              borderRight={borderRight}
-              borderBottom={borderBottom}
-              borderLeft={borderLeft}
               isConflictQueen={showConflicts && validation.conflictingQueens.has(idx)}
               isConflictZone={showConflicts && validation.conflictingZoneCells.has(idx)}
               isHintFlash={hintCellIdx === idx}
@@ -138,6 +153,22 @@ export const Board: React.FC<BoardProps> = ({
             />
           );
         })}
+
+        {/* Crisp SVG region borders with square caps so every L-corner and junction meets flush */}
+        <svg
+          viewBox="0 0 1000 1000"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full z-20"
+        >
+          <path
+            d={regionBorderPath}
+            fill="none"
+            stroke="var(--board-region-border)"
+            strokeWidth={8}
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+          />
+        </svg>
       </div>
     </div>
   );
